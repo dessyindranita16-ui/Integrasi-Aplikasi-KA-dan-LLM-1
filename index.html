@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Informatika - Integrasi Aplikasi KA dengan LLM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .logo-3d {
+            transform-style: preserve-3d;
+            animation: rotate3d 6s infinite linear;
+        }
+        
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(0deg); }
+            25% { transform: rotateY(90deg) rotateX(15deg); }
+            50% { transform: rotateY(180deg) rotateX(0deg); }
+            75% { transform: rotateY(270deg) rotateX(-15deg); }
+            100% { transform: rotateY(360deg) rotateX(0deg); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .content-section::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .content-section::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .content-section::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        
+        .content-section::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="min-h-full gradient-bg">
+    <main class="min-h-full p-6">
+        <!-- Halaman Utama -->
+        <div id="mainPage" class="slide-in">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Logo 3D -->
+                <div class="mb-8">
+                    <div class="logo-3d inline-block">
+                        <svg width="120" height="120" viewBox="0 0 120 120" class="mx-auto">
+                            <!-- Brain/AI Icon -->
+                            <defs>
+                                <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#A6FF96;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#4CAF50;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="60" cy="60" r="50" fill="url(#brainGrad)" opacity="0.2"/>
+                            <path d="M30 45 Q45 30 60 45 Q75 30 90 45 Q85 60 75 70 Q60 80 45 70 Q35 60 30 45 Z" fill="url(#brainGrad)" stroke="#2E7D32" stroke-width="2"/>
+                            <circle cx="45" cy="50" r="3" fill="#1B5E20"/>
+                            <circle cx="75" cy="50" r="3" fill="#1B5E20"/>
+                            <path d="M40 65 Q60 75 80 65" stroke="#1B5E20" stroke-width="2" fill="none"/>
+                            <!-- Neural connections -->
+                            <line x1="30" y1="30" x2="45" y2="45" stroke="#4CAF50" stroke-width="1" opacity="0.7"/>
+                            <line x1="90" y1="30" x2="75" y2="45" stroke="#4CAF50" stroke-width="1" opacity="0.7"/>
+                            <line x1="20" y1="60" x2="35" y2="55" stroke="#4CAF50" stroke-width="1" opacity="0.7"/>
+                            <line x1="100" y1="60" x2="85" y2="55" stroke="#4CAF50" stroke-width="1" opacity="0.7"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Kotak Judul -->
+                <div class="bg-[#A6FF96] rounded-3xl p-8 mb-8 shadow-2xl card-hover">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                        MENGINTEGRASIKAN APLIKASI KA DENGAN LLM
+                    </h1>
+                    <p class="text-xl text-gray-700 font-semibold">
+                        Desain by DESSY INDRANITA
+                    </p>
+                </div>
+                
+                <!-- Tombol Masuk -->
+                <button onclick="showHomePage()" class="bg-white text-gray-800 px-8 py-4 rounded-full text-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                    🚀 Masuk ke Menu Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Halaman Home -->
+        <div id="homePage" class="hidden slide-in">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold text-white mb-4">Menu Pembelajaran</h2>
+                    <button onclick="showMainPage()" class="bg-white text-gray-800 px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mb-8">
+                        ← Kembali ke Halaman Utama
+                    </button>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Menu Aplikasi KA dan LLM -->
+                    <div class="bg-[#FFA1F5] rounded-2xl p-6 shadow-xl card-hover cursor-pointer" onclick="showKALLMPage()">
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <svg width="80" height="80" viewBox="0 0 80 80" class="mx-auto">
+                                    <defs>
+                                        <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#FF69B4;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#8B008B;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="10" y="20" width="60" height="40" rx="8" fill="url(#aiGrad)"/>
+                                    <circle cx="25" cy="35" r="4" fill="white"/>
+                                    <circle cx="40" cy="35" r="4" fill="white"/>
+                                    <circle cx="55" cy="35" r="4" fill="white"/>
+                                    <path d="M20 50 Q40 60 60 50" stroke="white" stroke-width="2" fill="none"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">APLIKASI KA DAN LLM</h3>
+                            <p class="text-gray-700">Pelajari konsep dan implementasi</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Lembar Kerja -->
+                    <div class="bg-[#BC7AF9] rounded-2xl p-6 shadow-xl card-hover cursor-pointer" onclick="showLKPage()">
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <svg width="80" height="80" viewBox="0 0 80 80" class="mx-auto">
+                                    <defs>
+                                        <linearGradient id="lkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#9370DB;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#4B0082;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="15" y="10" width="50" height="60" rx="4" fill="url(#lkGrad)"/>
+                                    <rect x="20" y="20" width="40" height="3" fill="white"/>
+                                    <rect x="20" y="28" width="30" height="3" fill="white"/>
+                                    <rect x="20" y="36" width="35" height="3" fill="white"/>
+                                    <rect x="20" y="44" width="25" height="3" fill="white"/>
+                                    <circle cx="25" cy="55" r="2" fill="white"/>
+                                    <circle cx="35" cy="55" r="2" fill="white"/>
+                                    <circle cx="45" cy="55" r="2" fill="white"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">LEMBAR KERJA (LK)</h3>
+                            <p class="text-white">Aktivitas dan tugas praktis</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Latihan Soal -->
+                    <div class="bg-[#AEE2FF] rounded-2xl p-6 shadow-xl card-hover cursor-pointer" onclick="showLatihanPage()">
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <svg width="80" height="80" viewBox="0 0 80 80" class="mx-auto">
+                                    <defs>
+                                        <linearGradient id="quizGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#4682B4;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="40" cy="40" r="30" fill="url(#quizGrad)"/>
+                                    <path d="M30 35 L35 40 L50 25" stroke="white" stroke-width="4" fill="none"/>
+                                    <text x="40" y="58" text-anchor="middle" fill="white" font-size="12" font-weight="bold">?</text>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Latihan Soal</h3>
+                            <p class="text-gray-700">Uji pemahaman materi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Aplikasi KA dan LLM -->
+        <div id="kaLLMPage" class="hidden slide-in">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-bold text-white mb-4">APLIKASI KA DAN LLM</h2>
+                    <button onclick="showHomePage()" class="bg-white text-gray-800 px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mb-8">
+                        ← Kembali ke Menu Home
+                    </button>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Capaian Pembelajaran -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl card-hover cursor-pointer" onclick="toggleContent('cpContent')">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">📋 Capaian Pembelajaran (CP)</h3>
+                        <p class="text-gray-600">Klik untuk melihat detail</p>
+                    </div>
+                    
+                    <!-- Tujuan Pembelajaran -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl card-hover cursor-pointer" onclick="toggleContent('tpContent')">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">🎯 Tujuan Pembelajaran</h3>
+                        <p class="text-gray-600">Klik untuk melihat detail</p>
+                    </div>
+                    
+                    <!-- Materi Pembelajaran -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl card-hover cursor-pointer" onclick="toggleContent('materiContent')">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">📚 Materi Pembelajaran</h3>
+                        <p class="text-gray-600">Klik untuk melihat detail</p>
+                    </div>
+                </div>
+                
+                <!-- Content Areas -->
+                <div id="cpContent" class="hidden mt-8 bg-white rounded-2xl p-8 shadow-xl slide-in content-section">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">📋 Capaian Pembelajaran (CP)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-blue-800 mb-2">Elemen:</h4>
+                            <p class="text-gray-700">Pemanfaatan dan Pengembangan Kecerdasan Artifisial</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-green-800 mb-2">Kompetensi:</h4>
+                            <p class="text-gray-700">Menerapkan prompt engineering pada KA generatif, mengevaluasi konten berbasis KA, dan memahami AI system design melalui proses design thinking</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="tpContent" class="hidden mt-8 bg-white rounded-2xl p-8 shadow-xl slide-in content-section">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">🎯 Tujuan Pembelajaran</h3>
+                    <p class="text-gray-700 mb-4">Setelah pembelajaran ini, peserta didik diharapkan mampu:</p>
+                    <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                        <li class="bg-yellow-50 p-3 rounded-lg">Menjelaskan pengertian dan arsitektur dasar LLM.</li>
+                        <li class="bg-yellow-50 p-3 rounded-lg">Menjelaskan peran LLM dalam AI Generatif.</li>
+                        <li class="bg-yellow-50 p-3 rounded-lg">Menunjukkan cara kerja integrasi antara KA dan LLM melalui praktik sederhana.</li>
+                        <li class="bg-yellow-50 p-3 rounded-lg">Menyajikan hasil proyek integrasi KA dan LLM dalam bentuk presentasi.</li>
+                    </ol>
+                </div>
+                
+                <div id="materiContent" class="hidden mt-8 bg-white rounded-2xl p-8 shadow-xl slide-in content-section">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">📚 Materi Pembelajaran</h3>
+                    
+                    <!-- Materi 1 -->
+                    <div class="mb-8 bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border-l-4 border-blue-500">
+                        <h4 class="text-xl font-bold text-blue-800 mb-4">1. Konsep dan Arsitektur LLM (Large Language Model)</h4>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-blue-700 mb-2">🔍 Pengertian:</h5>
+                                <p class="text-gray-700 mb-2">LLM (Large Language Model) adalah model komputer pintar yang dilatih untuk memahami dan menghasilkan bahasa manusia.</p>
+                                <p class="text-gray-700">LLM mampu membaca, memahami, dan membuat teks baru berdasarkan pola bahasa dari jutaan data teks seperti buku, artikel, atau percakapan.</p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-green-700 mb-2">💡 Istilah Penting:</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li><strong>Model:</strong> Sistem atau algoritma yang dilatih untuk melakukan tugas tertentu.</li>
+                                    <li><strong>Bahasa alami:</strong> Bahasa yang digunakan manusia dalam komunikasi sehari-hari.</li>
+                                    <li><strong>Data pelatihan:</strong> Kumpulan teks yang digunakan untuk mengajarkan AI agar memahami pola bahasa.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-purple-700 mb-2">⚙️ Arsitektur Dasar LLM:</h5>
+                                <p class="text-gray-700 mb-2">LLM bekerja menggunakan arsitektur Transformer, yang berfungsi seperti otak digital.</p>
+                                <p class="text-gray-700 mb-2">Transformer memiliki dua bagian utama:</p>
+                                <ol class="list-decimal list-inside text-gray-700 ml-4 space-y-1">
+                                    <li><strong>Encoder:</strong> Memahami konteks dari kalimat masukan.</li>
+                                    <li><strong>Decoder:</strong> Menghasilkan teks atau jawaban berdasarkan konteks tersebut.</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-orange-700 mb-2">🧠 Alur kerja sederhana:</h5>
+                                <p class="text-gray-700 bg-orange-50 p-3 rounded-lg text-center font-mono">
+                                    Masukan teks → Dipahami oleh Encoder → Diproses → Decoder menghasilkan jawaban
+                                </p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-teal-700 mb-2">💬 Contoh:</h5>
+                                <p class="text-gray-700">Ketika kamu mengetik kalimat di Google Translate, sistem menerjemahkan dengan makna yang tepat — itu hasil kerja model seperti LLM.</p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-pink-700 mb-2">🔄 Analogi:</h5>
+                                <p class="text-gray-700">Bayangkan LLM seperti teman yang membaca ribuan buku. Karena sudah banyak membaca, teman itu bisa menjawab pertanyaan atau membantu menulis cerita dengan gaya bahasa manusia.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Materi 2 -->
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl border-l-4 border-green-500">
+                        <h4 class="text-xl font-bold text-green-800 mb-4">2. Peran LLM dalam AI Generatif</h4>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-green-700 mb-2">🔍 Pengertian:</h5>
+                                <p class="text-gray-700 mb-2">AI Generatif (Generative AI) adalah jenis kecerdasan buatan yang mampu menciptakan sesuatu yang baru, seperti teks, gambar, suara, atau video.</p>
+                                <p class="text-gray-700">LLM berperan sebagai otak utama yang membuat teks atau ide-ide baru dalam sistem AI generatif.</p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-blue-700 mb-2">💡 Istilah Penting:</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li><strong>Generatif:</strong> Kemampuan menciptakan hal baru.</li>
+                                    <li><strong>Prompt:</strong> Perintah atau kalimat yang diberikan pengguna kepada AI.</li>
+                                    <li><strong>Output:</strong> Hasil yang dihasilkan oleh AI setelah memproses perintah.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-purple-700 mb-2">⚙️ Fungsi LLM dalam AI Generatif:</h5>
+                                <ol class="list-decimal list-inside text-gray-700 space-y-1">
+                                    <li>Menulis teks otomatis (cerita, artikel, naskah).</li>
+                                    <li>Menjawab pertanyaan dengan konteks yang tepat.</li>
+                                    <li>Membantu membuat ide kreatif seperti slogan, judul, atau caption.</li>
+                                    <li>Menerjemahkan dan merangkum teks panjang menjadi singkat.</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-orange-700 mb-2">💬 Contoh kegiatan siswa:</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>Menggunakan ChatGPT untuk membuat naskah drama sekolah.</li>
+                                    <li>Membuat poster digital menggunakan teks otomatis dari Canva AI.</li>
+                                    <li>Membuat artikel lomba karya tulis dengan bantuan AI.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h5 class="font-bold text-pink-700 mb-2">🔄 Analogi:</h5>
+                                <p class="text-gray-700">LLM dalam AI generatif seperti komposer musik: AI generatif adalah panggung musiknya, sementara LLM adalah pencipta lagu yang menulis melodi (teks) dari ide yang sudah dipelajari.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Lembar Kerja -->
+        <div id="lkPage" class="hidden slide-in">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">LEMBAR KERJA (LK)</h2>
+                <button onclick="showHomePage()" class="bg-white text-gray-800 px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mb-8">
+                    ← Kembali ke Menu Home
+                </button>
+                <div class="bg-white rounded-2xl p-8 shadow-xl">
+                    <p class="text-xl text-gray-700">Halaman Lembar Kerja akan segera tersedia!</p>
+                    <p class="text-gray-600 mt-4">Aktivitas dan tugas praktis untuk memperdalam pemahaman materi.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Latihan Soal -->
+        <div id="latihanPage" class="hidden slide-in">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">Latihan Soal</h2>
+                <button onclick="showHomePage()" class="bg-white text-gray-800 px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mb-8">
+                    ← Kembali ke Menu Home
+                </button>
+                <div class="bg-white rounded-2xl p-8 shadow-xl">
+                    <p class="text-xl text-gray-700">Halaman Latihan Soal akan segera tersedia!</p>
+                    <p class="text-gray-600 mt-4">Uji pemahaman Anda dengan berbagai soal interaktif.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showMainPage() {
+            hideAllPages();
+            document.getElementById('mainPage').classList.remove('hidden');
+        }
+
+        function showHomePage() {
+            hideAllPages();
+            hideAllContent();
+            document.getElementById('homePage').classList.remove('hidden');
+        }
+
+        function showKALLMPage() {
+            hideAllPages();
+            hideAllContent();
+            document.getElementById('kaLLMPage').classList.remove('hidden');
+        }
+
+        function showLKPage() {
+            hideAllPages();
+            document.getElementById('lkPage').classList.remove('hidden');
+        }
+
+        function showLatihanPage() {
+            hideAllPages();
+            document.getElementById('latihanPage').classList.remove('hidden');
+        }
+
+        function hideAllPages() {
+            const pages = ['mainPage', 'homePage', 'kaLLMPage', 'lkPage', 'latihanPage'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+        }
+
+        function hideAllContent() {
+            const contents = ['cpContent', 'tpContent', 'materiContent'];
+            contents.forEach(content => {
+                document.getElementById(content).classList.add('hidden');
+            });
+        }
+
+        function toggleContent(contentId) {
+            hideAllContent();
+            const content = document.getElementById(contentId);
+            content.classList.remove('hidden');
+            content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Prevent form submission and navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992299762493fe8a',t:'MTc2MTA2OTA0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
